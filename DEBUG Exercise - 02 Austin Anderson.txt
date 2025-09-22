@@ -1,0 +1,166 @@
+﻿// This pseudocode is intended to display employee net pay values.
+
+
+// All employees have a standard $45 deduction from their checks.
+
+
+// If an employee does not earn enough to cover the deduction
+
+
+// an error
+message is displayed.
+
+
+start
+
+
+Declarations
+
+
+string name
+
+
+num hours
+
+
+num rate
+
+
+string DEDUCTION = 45
+
+
+string EOFNAME = "ZZZ"
+
+
+num gross
+
+
+num net
+
+
+output "Enter first name or ", EOFNAME, " to quit"
+
+
+input name
+
+
+if name not equal to EOFNAME
+
+
+output "Enter hours worked for ", name
+
+
+input
+hours
+
+
+output "Enter hourly rate for ", name
+
+
+input
+rate
+
+
+gross
+= hours * rate
+
+
+net =
+gross - DEDUCTION
+
+
+while
+net > 0 then
+
+
+output "Net pay for ", name, " is ", net
+
+
+else
+
+
+output "Deductions not covered. Net is 0."
+
+
+endwhile
+
+
+output "Enter next name or ", EOFNAME, " to quit"
+
+
+input
+name
+
+
+endif
+
+
+output "End of job"
+
+
+stop
+
+
+-
+
+
+There are a few issues within this pseudocode that I found when going through the debug steps.
+
+
+First is that deduction  is shown as a string here but from what ive read in the textbook it should be shown as ‘num’
+
+
+A “then” is missing after the “If name not equal to EOFNAME”
+
+
+The paycheck uses a “while net > 0” with a “else” that should be “if/else” in this code
+
+
+The prompt for the next name is the list isn't inside of the loop
+
+
+start
+   Declarations
+      string name
+      num hours
+      num rate
+      num DEDUCTION = 45
+      string EOFNAME = "ZZZ"
+      num gross
+      num net
+
+
+   output "Enter first name or ", EOFNAME, " to quit"
+   input name
+
+
+   while name <> EOFNAME
+      output "Enter hours worked for ", name
+      input hours
+
+
+      output "Enter hourly rate for ", name
+      input rate
+
+
+      gross = hours * rate
+      net = gross - DEDUCTION
+
+
+      if net > 0 then
+         output "Net pay for ", name, " is ", net
+      else
+         output "Deductions not covered. Net is 0."
+      endif
+
+
+      output "Enter next name or ", EOFNAME, " to quit"
+      input name
+   endwhile
+
+
+   output "End of job"
+stop
+
+
+This should be the corrected code, I wasn't 100% sure about the <> usage.
